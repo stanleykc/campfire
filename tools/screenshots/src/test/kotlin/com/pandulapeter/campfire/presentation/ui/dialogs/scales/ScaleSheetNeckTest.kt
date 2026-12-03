@@ -9,6 +9,7 @@
  */
 package com.pandulapeter.campfire.presentation.ui.dialogs.scales
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.ScrollWheel
@@ -35,6 +36,7 @@ import com.pandulapeter.campfire.screenshots.TestWindow
 import com.pandulapeter.campfire.screenshots.runAppTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 internal class ScaleSheetNeckTest {
@@ -83,6 +85,20 @@ internal class ScaleSheetNeckTest {
         onNode(diagram()).performTouchInput { swipeLeft() }
         waitForIdle()
         assertStop(0)
+    }
+
+    @Test
+    fun `a downward drag on the neck drags the sheet as it always has`() = runAppTest(window = TestWindow.PHONE) {
+        openMajorScale()
+        onNode(diagram()).performTouchInput {
+            down(center)
+            moveBy(Offset(0f, 40f))
+            moveBy(Offset(0f, 150f))
+            moveBy(Offset(0f, 150f))
+            up()
+        }
+        waitForIdle()
+        assertTrue(onAllNodes(diagram()).fetchSemanticsNodes().isEmpty(), "The drag did not take the sheet down.")
     }
 
     @Test
