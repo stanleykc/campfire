@@ -83,6 +83,7 @@ import com.pandulapeter.campfire.presentation.ui.metronome.PlayStopMark
 import com.pandulapeter.campfire.presentation.ui.navigation.FeatureSwitches
 import com.pandulapeter.campfire.presentation.ui.scales.ScaleDiagram
 import com.pandulapeter.campfire.presentation.ui.scales.ScaleDiagramGeometry
+import com.pandulapeter.campfire.presentation.ui.scales.SCALE_SHEET_FRET_COUNT
 import com.pandulapeter.campfire.presentation.ui.scales.model.ScaleLabels
 import com.pandulapeter.campfire.presentation.ui.scales.model.displayedDegree
 import com.pandulapeter.campfire.presentation.ui.scales.model.scaleLabels
@@ -121,7 +122,7 @@ fun ScaleSheet(
     val strings = userPreferences?.instrumentTuning?.strings
     val rootName = dialog.rootName
     val root = ChordProChords.parse(rootName)?.root ?: 0
-    val geometry = remember(scale, root, strings, instrument, dialog.capo) { scaleDiagramGeometryOf(scale, root, strings, instrument, dialog.capo) }
+    val geometry = remember(scale, root, strings, instrument, dialog.capo) { scaleDiagramGeometryOf(scale, root, strings, instrument, fretCount = SCALE_SHEET_FRET_COUNT, capo = dialog.capo) }
     val labels = userPreferences.scaleLabels
     val playingScaleNote by tunerController.playingScaleNote.collectAsStateWithLifecycle()
     // A scale sounds only while its sheet can be seen, as the tuner's tones do (TunerListeningEffect): out of sight the

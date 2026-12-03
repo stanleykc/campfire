@@ -23,10 +23,10 @@ class ScaleDiagramGeometryTest {
 
     @Test
     fun `a capo dims the frets under it and leaves the notes where they sound`() {
-        val capoed = assertIs<ScaleDiagramGeometry.Fretboard>(scaleDiagramGeometryOf(major, 9, InstrumentTuning.GUITAR.strings, UserPreferences.Instrument.GUITAR, capo = 2))
+        val capoed = assertIs<ScaleDiagramGeometry.Fretboard>(scaleDiagramGeometryOf(major, 9, InstrumentTuning.GUITAR.strings, UserPreferences.Instrument.GUITAR, SCALE_CELL_FRET_COUNT, capo = 2))
         assertEquals(2, capoed.capo)
         assertEquals(fretboard(InstrumentTuning.GUITAR.strings, root = 9).notes, capoed.notes)
-        val violin = assertIs<ScaleDiagramGeometry.Fretboard>(scaleDiagramGeometryOf(major, 9, InstrumentTuning.GUITAR.strings, UserPreferences.Instrument.VIOLIN, capo = 2))
+        val violin = assertIs<ScaleDiagramGeometry.Fretboard>(scaleDiagramGeometryOf(major, 9, InstrumentTuning.GUITAR.strings, UserPreferences.Instrument.VIOLIN, SCALE_CELL_FRET_COUNT, capo = 2))
         assertEquals(0, violin.capo)
     }
 
@@ -50,8 +50,12 @@ class ScaleDiagramGeometryTest {
         assertEquals((0..5).toList(), fretboard(InstrumentTuning.GUITAR.strings).nutRows)
     }
 
-    private fun fretboard(strings: List<Int>, instrument: UserPreferences.Instrument = UserPreferences.Instrument.GUITAR, root: Int = 0) =
-        assertIs<ScaleDiagramGeometry.Fretboard>(scaleDiagramGeometryOf(major, root, strings, instrument))
+    private fun fretboard(
+        strings: List<Int>,
+        instrument: UserPreferences.Instrument = UserPreferences.Instrument.GUITAR,
+        root: Int = 0,
+        fretCount: Int = SCALE_CELL_FRET_COUNT,
+    ) = assertIs<ScaleDiagramGeometry.Fretboard>(scaleDiagramGeometryOf(major, root, strings, instrument, fretCount))
 
     @Test
     fun `the roots of C major are where a guitarist finds them - the high E on top`() {
@@ -62,6 +66,35 @@ class ScaleDiagramGeometryTest {
         assertEquals(6, neck.strings)
         assertEquals(1f, neck.stringWeights[5])
         assertEquals(0f, neck.stringWeights[0])
+    }
+
+    @Test
+    fun `the sheet’s neck places the scale up to the twenty-second fret`() {
+        val neck = fretboard(InstrumentTuning.GUITAR.strings, fretCount = SCALE_SHEET_FRET_COUNT)
+        assertEquals(SCALE_SHEET_FRET_COUNT, neck.fretCount)
+        val highE = neck.notes.filter { it.row == 0 }.associateBy { it.fret }
+        assertEquals(3, highE.getValue(13).degree)
+        assertTrue(highE.getValue(20).isRoot)
+        assertEquals(1, highE.getValue(22).degree)
+        assertTrue(neck.notes.none { it.fret > SCALE_SHEET_FRET_COUNT })
+    }
+
+    @Test
+    fun `every stringed instrument’s neck in the sheet has the same frets - short and fretless ones included`() {
+        listOf(
+            InstrumentTuning.UKULELE.strings to UserPreferences.Instrument.UKULELE,
+            InstrumentTuning.VIOLIN.strings to UserPreferences.Instrument.VIOLIN,
+        ).forEach { (strings, instrument) ->
+            assertEquals(SCALE_SHEET_FRET_COUNT, fretboard(strings, instrument, fretCount = SCALE_SHEET_FRET_COUNT).fretCount)
+        }
+    }
+
+    @Test
+    fun `a capo above the twelfth fret is kept on the sheet’s neck and held to the cells’ twelve`() {
+        val sheet = scaleDiagramGeometryOf(major, 0, InstrumentTuning.GUITAR.strings, UserPreferences.Instrument.GUITAR, SCALE_SHEET_FRET_COUNT, capo = 15)
+        assertEquals(15, assertIs<ScaleDiagramGeometry.Fretboard>(sheet).capo)
+        val cell = scaleDiagramGeometryOf(major, 0, InstrumentTuning.GUITAR.strings, UserPreferences.Instrument.GUITAR, SCALE_CELL_FRET_COUNT, capo = 15)
+        assertEquals(SCALE_CELL_FRET_COUNT, assertIs<ScaleDiagramGeometry.Fretboard>(cell).capo)
     }
 
     @Test
@@ -76,7 +109,7 @@ class ScaleDiagramGeometryTest {
     fun `drop D moves the low string’s notes by two frets`() {
         val standard = fretboard(InstrumentTuning.GUITAR.strings).notes.filter { it.row == 5 }.map { it.fret }
         val dropD = fretboard(InstrumentTuning.GUITAR_DROP_D.strings).notes.filter { it.row == 5 }.map { it.fret }
-        assertEquals(standard.filter { it + 2 <= FRET_COUNT }.map { it + 2 }, dropD.filter { it >= 2 })
+        assertEquals(standard.filter { it + 2 <= SCALE_CELL_FRET_COUNT }.map { it + 2 }, dropD.filter { it >= 2 })
     }
 
     @Test
@@ -101,7 +134,7 @@ class ScaleDiagramGeometryTest {
     fun `every scale puts each of its notes on every string of every tuning`() {
         InstrumentTuning.entries.forEach { tuning ->
             Scales.all.forEach { scale ->
-                val neck = assertIs<ScaleDiagramGeometry.Fretboard>(scaleDiagramGeometryOf(scale, root = 7, strings = tuning.strings, instrument = UserPreferences.Instrument.GUITAR))
+                val neck = assertIs<ScaleDiagramGeometry.Fretboard>(scaleDiagramGeometryOf(scale, root = 7, strings = tuning.strings, instrument = UserPreferences.Instrument.GUITAR, fretCount = SCALE_CELL_FRET_COUNT))
                 repeat(neck.strings) { row ->
                     assertEquals(scale.intervals.indices.toSet(), neck.notes.filter { it.row == row }.map { it.degree }.toSet(), "${tuning.name} ${scale.id} $row")
                 }
@@ -118,9 +151,19 @@ class ScaleDiagramGeometryTest {
     }
 
     @Test
+    fun `a neck past the twelfth fret repeats its markers twelve frets up`() {
+        val guitar = fretboard(InstrumentTuning.GUITAR.strings, fretCount = SCALE_SHEET_FRET_COUNT)
+        assertEquals(listOf(3, 5, 7, 9, 12, 15, 17, 19, 21), guitar.markers)
+        val mandolin = fretboard(InstrumentTuning.MANDOLIN.strings, UserPreferences.Instrument.MANDOLIN, fretCount = SCALE_SHEET_FRET_COUNT)
+        assertEquals(listOf(3, 5, 7, 10, 12, 15, 17, 19, 22), mandolin.markers)
+        // The twelfth is drawn with a double inlay as the only multiple of twelve among them.
+        assertEquals(listOf(12), guitar.markers.filter { it % 12 == 0 })
+    }
+
+    @Test
     fun `the keyboard and other instruments draw the scale over two octaves`() {
         listOf(UserPreferences.Instrument.KEYBOARD, UserPreferences.Instrument.OTHER).forEach { instrument ->
-            val keyboard = assertIs<ScaleDiagramGeometry.Keyboard>(scaleDiagramGeometryOf(major, 0, null, instrument)).keyboard
+            val keyboard = assertIs<ScaleDiagramGeometry.Keyboard>(scaleDiagramGeometryOf(major, 0, null, instrument, SCALE_CELL_FRET_COUNT)).keyboard
             assertEquals(setOf(0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23), keyboard.keys)
             assertEquals(setOf(0, 12), keyboard.roots)
         }

@@ -34,7 +34,8 @@ sealed interface ScaleDiagramGeometry {
      * @property stringWeights Per row, how thick the string is drawn, from 0 for the highest one to 1 for the lowest.
      * @property notes Every note of the scale on every string, a string's open note at the fret it starts at.
      * @property markers The frets numbered under the neck and, where it has frets, marked with an inlay, the twelfth
-     *   with a double one: the guitar's and bass's at 3, 5, 7, 9 and 12, the shorter necks' at 10 rather than 9.
+     *   with a double one: the guitar's and bass's at 3, 5, 7, 9 and 12, the shorter necks' at 10 rather than 9, and the
+     *   same again 12 frets up on a neck reaching past the twelfth.
      * @property capo The fret a song's capo is on, the frets below which are dimmed, since nothing under it can be played:
      *   the notes stay where they sound, so the scale is the song's own on the whole neck. 0 for none.
      */
@@ -63,15 +64,16 @@ sealed interface ScaleDiagramGeometry {
 /**
  * The geometry of [scale] played on [root], a pitch class, on [strings], the open strings of the player's tuning as
  * MIDI notes in the tuner's order (`InstrumentTuning.strings`): a neck where there are strings, else a keyboard (the
- * keyboard and Other). Every note within [FRET_COUNT] frets is placed, so that one octave of every string shows each
- * note of the scale at least once wherever the hand is. A [capo] dims the frets below it ([ScaleDiagramGeometry.Fretboard.capo]),
- * on every neck but the fretless one, which takes none.
+ * keyboard and Other). Every note within [fretCount] frets is placed, [SCALE_CELL_FRET_COUNT] or [SCALE_SHEET_FRET_COUNT],
+ * the same for every scale and instrument. A [capo] dims the frets below it ([ScaleDiagramGeometry.Fretboard.capo]), on
+ * every neck but the fretless one, which takes none.
  */
 fun scaleDiagramGeometryOf(
     scale: Scale,
     root: Int,
     strings: List<Int>?,
     instrument: UserPreferences.Instrument,
+    fretCount: Int,
     capo: Int = 0,
 ): ScaleDiagramGeometry {
     if (strings.isNullOrEmpty() || instrument == UserPreferences.Instrument.KEYBOARD || instrument == UserPreferences.Instrument.OTHER) {
@@ -91,7 +93,7 @@ fun scaleDiagramGeometryOf(
     val starts = rows.indices.map { row -> if (instrument == UserPreferences.Instrument.BANJO && row == rows.lastIndex) BANJO_DRONE_FRET else 0 }
     val pitchRanks = rows.map { pitch -> rows.count { it > pitch } }
     val notes = rows.flatMapIndexed { row, open ->
-        (starts[row]..FRET_COUNT).mapNotNull { fret ->
+        (starts[row]..fretCount).mapNotNull { fret ->
             val interval = (open + fret - starts[row] - root).mod(12)
             val degree = scale.intervals.indexOf(interval)
             if (degree < 0) null else ScaleDiagramGeometry.Fretboard.Note(row = row, fret = fret, degree = degree, isRoot = degree == 0)
@@ -99,7 +101,7 @@ fun scaleDiagramGeometryOf(
     }
     return ScaleDiagramGeometry.Fretboard(
         strings = rows.size,
-        fretCount = FRET_COUNT,
+        fretCount = fretCount,
         isFretless = instrument == UserPreferences.Instrument.VIOLIN,
         stringStarts = starts,
         stringWeights = pitchRanks.map { rank -> if (rows.size > 1) rank / (rows.size - 1f) else 0f },
@@ -107,8 +109,8 @@ fun scaleDiagramGeometryOf(
         markers = when (instrument) {
             UserPreferences.Instrument.UKULELE, UserPreferences.Instrument.BANJO, UserPreferences.Instrument.MANDOLIN -> SHORT_NECK_MARKERS
             else -> GUITAR_MARKERS
-        },
-        capo = if (instrument == UserPreferences.Instrument.VIOLIN) 0 else capo.coerceIn(0, FRET_COUNT),
+        }.let { octave -> (octave + octave.map { it + 12 }).filter { it <= fretCount } },
+        capo = if (instrument == UserPreferences.Instrument.VIOLIN) 0 else capo.coerceIn(0, fretCount),
     )
 }
 
@@ -132,10 +134,17 @@ val ScaleDiagramGeometry.Fretboard.nutRows: List<Int>
     get() = stringStarts.indices.filter { row -> stringStarts[row] == 0 }
 
 /**
- * The frets every neck is drawn with: an octave, so every note of a scale is on every string at least once, and the
- * same for every scale and instrument, so that two cells side by side read alike.
+ * The frets the Scales tab's small necks are drawn with: an octave, so every note of a scale is on every string at least
+ * once, and the same for every cell, so that two cells side by side read alike. They never scroll.
  */
-internal const val FRET_COUNT = 12
+const val SCALE_CELL_FRET_COUNT = 12
+
+/**
+ * The frets the scale sheet's neck reaches, the same on every instrument, a short one included: the sheet shows
+ * [SCALE_CELL_FRET_COUNT] of them at a time and is scrolled to the rest, so that a position across the twelfth fret can
+ * be seen whole.
+ */
+const val SCALE_SHEET_FRET_COUNT = 22
 
 private const val KEYBOARD_OCTAVES = 2
 private val GUITAR_MARKERS = listOf(3, 5, 7, 9, 12)

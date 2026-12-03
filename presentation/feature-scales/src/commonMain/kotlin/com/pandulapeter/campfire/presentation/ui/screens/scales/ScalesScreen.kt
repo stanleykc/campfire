@@ -78,6 +78,7 @@ import com.pandulapeter.campfire.presentation.ui.navigation.CampfireDestination
 import com.pandulapeter.campfire.presentation.ui.scales.label
 import com.pandulapeter.campfire.presentation.ui.scales.scaleAliases
 import com.pandulapeter.campfire.presentation.ui.scales.scaleDiagramDescription
+import com.pandulapeter.campfire.presentation.ui.scales.SCALE_CELL_FRET_COUNT
 import com.pandulapeter.campfire.presentation.ui.scales.scaleDiagramGeometryOf
 import com.pandulapeter.campfire.tuner.api.model.InstrumentTuning
 
@@ -249,7 +250,7 @@ private fun ScaleLibraryItem(
     // Remembered for the reason ChordsScreen remembers its shapes: the item is composed again as every scroll starts and
     // ends, and the placement animation goes on a box of its own for the same reason.
     val geometry = remember(scale, root, instrumentTuning, instrument, capo) {
-        scaleDiagramGeometryOf(scale, root, instrumentTuning?.strings, instrument, capo)
+        scaleDiagramGeometryOf(scale, root, instrumentTuning?.strings, instrument, fretCount = SCALE_CELL_FRET_COUNT, capo = capo)
     }
     Box(modifier = modifier) {
         ScaleLibraryCell(
