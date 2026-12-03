@@ -11,15 +11,15 @@ package com.pandulapeter.campfire.presentation.ui.scales
 
 import androidx.compose.ui.unit.Dp
 
-/**
- * How many frets one press of the scale sheet's arrows moves its neck: the frets the sheet's neck has beyond the cells'
- * split into two equal moves, so that the neck rests at the nut, at a stop with the twelfth fret near the middle of the
- * view, and at the end, where the last fret is at the right edge.
- */
-internal const val SCALE_NECK_STOP_FRETS = (SCALE_SHEET_FRET_COUNT - SCALE_CELL_FRET_COUNT) / 2
-
 /** The stop at the end of the scale sheet's neck, the first being 0, at the nut. */
 internal const val SCALE_NECK_LAST_STOP = 2
+
+/**
+ * How many frets one press of the scale sheet's arrows moves its neck: the frets the sheet's neck has beyond the cells'
+ * split into equal moves, so that the neck rests at the nut, at a stop with the twelfth fret near the middle of the
+ * view, and at the end, where the last fret is at the right edge.
+ */
+internal const val SCALE_NECK_STOP_FRETS = (SCALE_SHEET_FRET_COUNT - SCALE_CELL_FRET_COUNT) / SCALE_NECK_LAST_STOP
 
 /**
  * Where the scale sheet's neck is scrolled to at [stop], on a neck that moves through [range] in all: a share of it
