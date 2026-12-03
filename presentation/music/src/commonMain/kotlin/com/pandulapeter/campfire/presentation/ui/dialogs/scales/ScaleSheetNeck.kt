@@ -49,7 +49,7 @@ import org.jetbrains.compose.resources.painterResource
  * as twelve filling the view, and moved between the stops of [scaleNeckStopOffset] by the arrows under it, each disabled
  * at its end. The view never scrolls under the player's hand: a drag on it inside the sheet could compete with the
  * sheet's own, so every gesture over it goes on to the sheet. An edge fades out wherever more neck lies beyond it, as
- * far as the neck has moved from that end, so the fade slides with it. The position is held here, above the labels'
+ * far as the neck has moved from that end, so the fade slides with it, and only partly ([NECK_FADE_STRENGTH]). The position is held here, above the labels'
  * crossfade [diagram] holds, so switching the labels leaves the neck where it is, and as a stop rather than an offset,
  * so that a sheet of another width keeps the neck on its stop.
  * Laid out left to right in every language, as tablature reads: the nut at the left, higher frets and the arrow towards
@@ -78,7 +78,7 @@ internal fun ScaleSheetNeck(
                     .fadingHorizontalEdges(
                         scrolledFromStart = { scrollState.value },
                         scrolledFromEnd = { scrollState.maxValue - scrollState.value },
-                        backgroundColor = sheetContainerColor(),
+                        backgroundColor = sheetContainerColor().copy(alpha = NECK_FADE_STRENGTH),
                     )
                     .horizontalScroll(scrollState, enabled = false),
             ) {
@@ -104,3 +104,10 @@ internal fun ScaleSheetNeck(
         }
     }
 }
+
+/**
+ * How strongly the neck's edges fade, the sheet's colour at that opacity at the very edge: the first fret of the middle
+ * and last stops lies within the fade, and its dots and number have to read through it while the fade still shows that
+ * the neck goes on.
+ */
+private const val NECK_FADE_STRENGTH = 0.6f
