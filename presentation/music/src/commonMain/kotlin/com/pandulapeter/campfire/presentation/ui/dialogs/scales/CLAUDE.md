@@ -27,11 +27,13 @@
 - The neck gives the dots the room: rows about a fret tall, a narrow open column; inlays stay faint and small.
 - **The neck reaches the 22nd fret** (`ScaleSheetNeck`), every instrument alike, 12 in view, each as wide as when twelve
   fill the sheet; the markers repeat 12 frets up. Arrows under it move it 5 frets a press between three stops (0-12,
-  5-17, 10-22), each disabled at its end. **No gesture moves it** (`horizontalScroll(enabled = false)`): a sideways drag
-  inside the sheet could not be shown to stay clear of its dismiss drag on a phone, so drags and wheels go on to the
-  sheet. Where it is shows by the dimmed arrow, the fading edge with more neck beyond, and the nut leaving view; no fret
-  number is pinned. The stop is held above the labels' crossfade, as an index (a resize keeps it), never saved: every
-  opening starts at the nut. The neck and its arrows are laid out left to right in every language, as tablature reads.
+  5-17, 10-22), each disabled at its end. **No gesture moves it** (it is placed, never scrolled): a sideways drag inside
+  the sheet could not be shown to stay clear of its dismiss drag on a phone, so drags and wheels go on to the sheet.
+  Where it is shows by the dimmed arrow, the edge with more neck beyond fading (at `NECK_FADE_STRENGTH`, so the first
+  fret in view still reads), and the nut leaving view; no fret number is pinned. The stop is held above the labels'
+  crossfade, never saved: every opening starts at the nut. It is applied as a share of the neck's overhang while the
+  neck is placed, so a resize keeps it in the same frame. The neck and its arrows are laid out left to right in every
+  language, as tablature reads.
 - Play (balanced by an empty space so the formula stays centered) plays the scale once up, root to octave over middle
   C, through the tuner's reference tones at its reference pitch, the tuner switched on or not. It stops the metronome
   (iOS shares the audio session), stops when the sheet closes or is covered and on ON_STOP, and the web's gesture rule

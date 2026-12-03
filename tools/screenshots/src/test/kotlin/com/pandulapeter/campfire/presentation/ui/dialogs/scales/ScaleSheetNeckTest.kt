@@ -20,6 +20,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.unit.dp
 import com.pandulapeter.campfire.data.model.preferences.AppLanguage
 import com.pandulapeter.campfire.presentation.resources.Res
 import com.pandulapeter.campfire.presentation.resources.scale_major
@@ -58,6 +59,21 @@ internal class ScaleSheetNeckTest {
         pressArrow(backArrow())
         assertStop(0)
         onNode(backArrow()).assertIsNotEnabled()
+    }
+
+    @Test
+    fun `a resized window keeps the neck on its stop on every frame`() = runAppTest(window = TestWindow.PHONE) {
+        openMajorScale()
+        pressArrow(forwardArrow())
+        mainClock.autoAdvance = false
+        resizeWindow(WIDER.width, WIDER.height)
+        repeat(RESIZE_FRAMES) {
+            mainClock.advanceTimeByFrame()
+            assertStop(1)
+        }
+        mainClock.autoAdvance = true
+        waitForIdle()
+        assertStop(1)
     }
 
     @Test
@@ -148,3 +164,9 @@ internal class ScaleSheetNeckTest {
         assertEquals(stop / 2f, moved, 0.005f, "The neck is not at stop $stop.")
     }
 }
+
+/** A window as tall as the phone's and wider, so that the sheet and its neck widen with it. */
+private val WIDER = TestWindow(width = 600.dp, height = 640.dp)
+
+/** How many frames the resize is followed for: longer than any slide of the neck takes. */
+private const val RESIZE_FRAMES = 30

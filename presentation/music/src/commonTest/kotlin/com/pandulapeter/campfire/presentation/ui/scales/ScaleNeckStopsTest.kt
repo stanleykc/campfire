@@ -18,9 +18,7 @@ class ScaleNeckStopsTest {
 
     @Test
     fun `the neck rests at the nut - halfway - and at its end`() {
-        assertEquals(listOf(0, 500, 1000), (0..SCALE_NECK_LAST_STOP).map { scaleNeckStopOffset(it, range = 1000) })
-        // An odd range never puts the end past where the neck stops.
-        assertEquals(listOf(0, 499, 999), (0..SCALE_NECK_LAST_STOP).map { scaleNeckStopOffset(it, range = 999) })
+        assertEquals(listOf(0f, 0.5f, 1f), (0..SCALE_NECK_LAST_STOP).map(::scaleNeckStopShare))
     }
 
     @Test

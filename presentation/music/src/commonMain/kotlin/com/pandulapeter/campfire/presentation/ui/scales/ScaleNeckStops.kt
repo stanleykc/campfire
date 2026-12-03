@@ -22,11 +22,11 @@ internal const val SCALE_NECK_LAST_STOP = 2
 internal const val SCALE_NECK_STOP_FRETS = (SCALE_SHEET_FRET_COUNT - SCALE_CELL_FRET_COUNT) / SCALE_NECK_LAST_STOP
 
 /**
- * Where the scale sheet's neck is scrolled to at [stop], on a neck that moves through [range] in all: a share of it
- * rather than a number of frets, as the view is exactly [SCALE_NECK_STOP_FRETS] frets narrower than the neck per stop,
- * so that the stop stays right whatever width the sheet has.
+ * How far the scale sheet's neck has moved at [stop], as a share of the width it overhangs the view: 0 at the nut, 1 at
+ * the end. A share rather than a number of frets or pixels, as the overhang is exactly [SCALE_NECK_STOP_FRETS] frets per
+ * stop, so that the stop stays right whatever width the sheet has.
  */
-internal fun scaleNeckStopOffset(stop: Int, range: Int) = range * stop / SCALE_NECK_LAST_STOP
+internal fun scaleNeckStopShare(stop: Int) = stop.toFloat() / SCALE_NECK_LAST_STOP
 
 /** The stop a press of an arrow moves the neck to from [stop], towards the end or back to the nut, or null where it ends. */
 internal fun scaleNeckStopAfter(stop: Int, isForward: Boolean) =
