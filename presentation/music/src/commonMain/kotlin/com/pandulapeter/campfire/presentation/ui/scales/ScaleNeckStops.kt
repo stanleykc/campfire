@@ -36,8 +36,9 @@ internal fun scaleNeckStopAfter(stop: Int, isForward: Boolean) =
 internal fun scaleNeckStopFrets(stop: Int) = (stop * SCALE_NECK_STOP_FRETS).let { first -> first..first + SCALE_CELL_FRET_COUNT }
 
 /**
- * How wide the scale sheet draws its whole neck in a view [viewWidth] wide: as wide as [SCALE_CELL_FRET_COUNT] frets
- * and the open-string column fill the view, so that its frets are as wide as they were before the neck reached further.
+ * How wide the scale sheet draws its whole neck in a view [viewWidth] wide: each fret as wide as when
+ * [SCALE_CELL_FRET_COUNT] frets and the open-string column fill the view, so that the twelve in view read at a size
+ * the dots and their labels fit.
  */
 internal fun scaleSheetNeckWidth(viewWidth: Dp) =
     viewWidth * ((SCALE_SHEET_FRET_COUNT + OPEN_COLUMN) / (SCALE_CELL_FRET_COUNT + OPEN_COLUMN))
