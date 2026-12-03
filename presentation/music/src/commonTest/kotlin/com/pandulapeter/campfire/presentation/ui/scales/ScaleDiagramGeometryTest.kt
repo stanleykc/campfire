@@ -163,8 +163,6 @@ class ScaleDiagramGeometryTest {
         assertEquals(listOf(3, 5, 7, 9, 12, 15, 17, 19, 21), guitar.markers)
         val mandolin = fretboard(InstrumentTuning.MANDOLIN.strings, UserPreferences.Instrument.MANDOLIN, fretCount = SCALE_SHEET_FRET_COUNT)
         assertEquals(listOf(3, 5, 7, 10, 12, 15, 17, 19, 22), mandolin.markers)
-        // The twelfth is drawn with a double inlay as the only multiple of twelve among them.
-        assertEquals(listOf(12), guitar.markers.filter { it % 12 == 0 })
     }
 
     @Test
