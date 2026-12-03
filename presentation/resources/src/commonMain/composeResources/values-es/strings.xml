@@ -865,6 +865,7 @@
     <string name="scales_labels_notes">Notas</string>
     <string name="scales_labels_show_notes">Mostrar nombres de notas</string>
     <string name="scales_labels_show_degrees">Mostrar grados</string>
+    <!-- The scale sheet's arrows under a neck: towards the nut, and up the neck towards the body. -->
     <string name="scales_neck_show_lower_frets">Mostrar trastes más bajos</string>
     <string name="scales_neck_show_higher_frets">Mostrar trastes más altos</string>
     <!-- The steps between a scale's notes, e.g. "W W H W W W H": a whole step, a half step, and three semitones. A language may

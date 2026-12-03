@@ -865,6 +865,7 @@
     <string name="scales_labels_notes">Töne</string>
     <string name="scales_labels_show_notes">Tonnamen anzeigen</string>
     <string name="scales_labels_show_degrees">Stufen anzeigen</string>
+    <!-- The scale sheet's arrows under a neck: towards the nut, and up the neck towards the body. -->
     <string name="scales_neck_show_lower_frets">Tiefere Bünde anzeigen</string>
     <string name="scales_neck_show_higher_frets">Höhere Bünde anzeigen</string>
     <!-- The steps between a scale's notes, e.g. "W W H W W W H": a whole step, a half step, and three semitones. A language may

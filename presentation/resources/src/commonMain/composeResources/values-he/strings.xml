@@ -907,6 +907,7 @@
     <string name="scales_labels_notes">צלילים</string>
     <string name="scales_labels_show_notes">הצגת שמות הצלילים</string>
     <string name="scales_labels_show_degrees">הצגת הדרגות</string>
+    <!-- The scale sheet's arrows under a neck: towards the nut, and up the neck towards the body. -->
     <string name="scales_neck_show_lower_frets">הצגת סריגים נמוכים יותר</string>
     <string name="scales_neck_show_higher_frets">הצגת סריגים גבוהים יותר</string>
     <!-- The steps between a scale's notes, e.g. "W W H W W W H": a whole step, a half step, and three semitones. A language may

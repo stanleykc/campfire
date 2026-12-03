@@ -899,6 +899,7 @@
     <string name="scales_labels_notes">Dźwięki</string>
     <string name="scales_labels_show_notes">Pokaż nazwy dźwięków</string>
     <string name="scales_labels_show_degrees">Pokaż stopnie</string>
+    <!-- The scale sheet's arrows under a neck: towards the nut, and up the neck towards the body. -->
     <string name="scales_neck_show_lower_frets">Pokaż niższe progi</string>
     <string name="scales_neck_show_higher_frets">Pokaż wyższe progi</string>
     <!-- The steps between a scale's notes, e.g. "W W H W W W H": a whole step, a half step, and three semitones. A language may
