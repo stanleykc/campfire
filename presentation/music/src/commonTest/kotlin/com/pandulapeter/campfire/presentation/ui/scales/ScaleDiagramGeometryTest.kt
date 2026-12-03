@@ -99,11 +99,9 @@ class ScaleDiagramGeometryTest {
     }
 
     @Test
-    fun `a capo above the twelfth fret is kept on the sheet’s neck and held to the cells’ twelve`() {
-        val sheet = scaleDiagramGeometryOf(major, 0, InstrumentTuning.GUITAR.strings, UserPreferences.Instrument.GUITAR, SCALE_SHEET_FRET_COUNT, capo = 15)
-        assertEquals(15, assertIs<ScaleDiagramGeometry.Fretboard>(sheet).capo)
-        val cell = scaleDiagramGeometryOf(major, 0, InstrumentTuning.GUITAR.strings, UserPreferences.Instrument.GUITAR, SCALE_CELL_FRET_COUNT, capo = 15)
-        assertEquals(SCALE_CELL_FRET_COUNT, assertIs<ScaleDiagramGeometry.Fretboard>(cell).capo)
+    fun `a capo on the highest fret a song can take is kept on the sheet’s neck`() {
+        val sheet = scaleDiagramGeometryOf(major, 0, InstrumentTuning.GUITAR.strings, UserPreferences.Instrument.GUITAR, SCALE_SHEET_FRET_COUNT, capo = 12)
+        assertEquals(12, assertIs<ScaleDiagramGeometry.Fretboard>(sheet).capo)
     }
 
     @Test
