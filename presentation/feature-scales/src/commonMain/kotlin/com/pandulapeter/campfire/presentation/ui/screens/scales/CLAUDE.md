@@ -20,6 +20,8 @@ switch (`areScalesEnabled`), not the chord ones, and is offered in read only mod
   click action and the button role go with them.
 - **Every stringed instrument draws its scales** (a neck needs only the open strings), the violin too, where Chords draws
   nothing. The keyboard and Other draw a keyboard, Other with a line saying so.
+- **A cell's neck stays at 12 frets and never moves** (`SCALE_CELL_FRET_COUNT`), so cells side by side read alike and a
+  press opens the sheet, whose neck reaches the 22nd (`ui/dialogs/scales`).
 - Key, family, search, and scroll are session state, nothing saved or synced; the key is shared with the Chords tab.
 - Everything is computed in composition (no dispatcher), so the first frame is the page. A tuning or instrument change
   crossfades each cell's diagram.

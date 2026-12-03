@@ -248,7 +248,7 @@ private fun DrawScope.drawBelowCapo(geometry: ScaleDiagramGeometry.Fretboard, ca
 private fun numbersBandOf(fretGap: Float, hasLabels: Boolean) = if (hasLabels) fretGap * NUMBERS_BAND else 0f
 
 /** How wide the column of open notes left of the nut is, in frets: room for a ring, and no more. */
-private const val OPEN_COLUMN = 0.62f
+internal const val OPEN_COLUMN = 0.62f
 /** How tall the band of fret numbers under the neck is, in frets. */
 private const val NUMBERS_BAND = 0.62f
 private const val NUMBER_TEXT = 0.44f

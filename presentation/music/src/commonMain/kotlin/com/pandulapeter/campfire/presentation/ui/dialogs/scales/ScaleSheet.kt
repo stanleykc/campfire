@@ -206,7 +206,8 @@ fun ScaleSheet(
 
 /**
  * The scale on the instrument, as wide as the sheet and as tall as its strings need, a neck's dots carrying its degrees
- * or its notes, which crossfade into each other as the header's choice changes. A keyboard carries no labels: the
+ * or its notes, which crossfade into each other as the header's choice changes. A neck is moved along by
+ * [ScaleSheetNeck], whose position the crossfade is inside of, so the labels change in place. A keyboard carries no labels: the
  * subtitle names its notes.
  */
 @Composable
@@ -220,23 +221,30 @@ private fun ScaleSheetDiagram(
     val description = scaleDiagramDescription(scale, rootName, notation)
     val noteNames = remember(scale, rootName, notation) { shownScaleNoteNames(scale, rootName, notation) }
     val degrees = remember(scale) { scale.degrees.map(::displayedDegree) }
-    Crossfade(
-        targetState = labels,
-        label = "scaleSheetLabels",
-    ) { shownLabels ->
-        ScaleDiagram(
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .fillMaxWidth()
-                .height(geometry.sheetHeight),
-            geometry = geometry,
-            labels = when {
-                geometry is ScaleDiagramGeometry.Keyboard -> null
-                shownLabels == ScaleLabels.DEGREES -> degrees
-                else -> noteNames
-            },
-            description = description,
+    val diagram: @Composable (Modifier) -> Unit = { diagramModifier ->
+        Crossfade(
+            targetState = labels,
+            label = "scaleSheetLabels",
+        ) { shownLabels ->
+            ScaleDiagram(
+                modifier = diagramModifier.height(geometry.sheetHeight),
+                geometry = geometry,
+                labels = when {
+                    geometry is ScaleDiagramGeometry.Keyboard -> null
+                    shownLabels == ScaleLabels.DEGREES -> degrees
+                    else -> noteNames
+                },
+                description = description,
+            )
+        }
+    }
+    if (geometry is ScaleDiagramGeometry.Fretboard) {
+        ScaleSheetNeck(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            diagram = diagram,
         )
+    } else {
+        diagram(Modifier.padding(horizontal = 16.dp).fillMaxWidth())
     }
 }
 

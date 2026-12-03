@@ -865,6 +865,9 @@
     <string name="scales_labels_notes">Notes</string>
     <string name="scales_labels_show_notes">Show note names</string>
     <string name="scales_labels_show_degrees">Show degrees</string>
+    <!-- The scale sheet's arrows under a neck: towards the nut, and up the neck towards the body. -->
+    <string name="scales_neck_show_lower_frets">Show lower frets</string>
+    <string name="scales_neck_show_higher_frets">Show higher frets</string>
     <!-- The steps between a scale's notes, e.g. "W W H W W W H": a whole step, a half step, and three semitones. A language may
          write them as numbers, as Hungarian does: "1 1 ½", and "1½" for three semitones. -->
     <string name="scales_steps_whole">W</string>

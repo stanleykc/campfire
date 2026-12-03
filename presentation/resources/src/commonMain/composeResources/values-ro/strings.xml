@@ -909,6 +909,8 @@
     <string name="scales_labels_notes">Note</string>
     <string name="scales_labels_show_notes">Arată numele notelor</string>
     <string name="scales_labels_show_degrees">Arată treptele</string>
+    <string name="scales_neck_show_lower_frets">Arată tastele mai joase</string>
+    <string name="scales_neck_show_higher_frets">Arată tastele mai înalte</string>
     <!-- The steps between a scale's notes, e.g. "W W H W W W H": a whole step, a half step, and three semitones. A language may
          write them as numbers, as Hungarian does: "1 1 ½", and "1½" for three semitones. -->
     <string name="scales_steps_whole">T</string>

@@ -909,6 +909,8 @@
     <string name="scales_labels_notes">Ноти</string>
     <string name="scales_labels_show_notes">Показати назви нот</string>
     <string name="scales_labels_show_degrees">Показати ступені</string>
+    <string name="scales_neck_show_lower_frets">Показати нижчі лади</string>
+    <string name="scales_neck_show_higher_frets">Показати вищі лади</string>
     <!-- The steps between a scale's notes, e.g. "W W H W W W H": a whole step, a half step, and three semitones. A language may
          write them as numbers, as Hungarian does: "1 1 ½", and "1½" for three semitones. -->
     <string name="scales_steps_whole">1</string>
