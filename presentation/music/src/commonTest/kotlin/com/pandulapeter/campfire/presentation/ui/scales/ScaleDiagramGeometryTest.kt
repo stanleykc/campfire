@@ -80,12 +80,21 @@ class ScaleDiagramGeometryTest {
     }
 
     @Test
-    fun `every stringed instrument’s neck in the sheet has the same frets - short and fretless ones included`() {
+    fun `every stringed instrument’s neck in the sheet places the scale up to the same fret - short and fretless ones included`() {
         listOf(
             InstrumentTuning.UKULELE.strings to UserPreferences.Instrument.UKULELE,
+            InstrumentTuning.BANJO.strings to UserPreferences.Instrument.BANJO,
+            InstrumentTuning.MANDOLIN.strings to UserPreferences.Instrument.MANDOLIN,
+            InstrumentTuning.BASS.strings to UserPreferences.Instrument.BASS,
             InstrumentTuning.VIOLIN.strings to UserPreferences.Instrument.VIOLIN,
         ).forEach { (strings, instrument) ->
-            assertEquals(SCALE_SHEET_FRET_COUNT, fretboard(strings, instrument, fretCount = SCALE_SHEET_FRET_COUNT).fretCount)
+            val neck = fretboard(strings, instrument, fretCount = SCALE_SHEET_FRET_COUNT)
+            // The top twelve frets hold every note of the scale on every string, the banjo's drone included.
+            val topOctave = SCALE_SHEET_FRET_COUNT - 11..SCALE_SHEET_FRET_COUNT
+            repeat(neck.strings) { row ->
+                val degrees = neck.notes.filter { it.row == row && it.fret in topOctave }.map { it.degree }.toSet()
+                assertEquals(major.intervals.indices.toSet(), degrees, "${instrument.name} string $row")
+            }
         }
     }
 
