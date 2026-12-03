@@ -207,8 +207,8 @@ fun ScaleSheet(
 /**
  * The scale on the instrument, as wide as the sheet and as tall as its strings need, a neck's dots carrying its degrees
  * or its notes, which crossfade into each other as the header's choice changes. A neck is moved along by
- * [ScaleSheetNeck], whose position the crossfade is inside of, so the labels change in place. A keyboard carries no labels: the
- * subtitle names its notes.
+ * [ScaleSheetNeck], whose position the crossfade is inside of, so the labels change in place. A keyboard carries no
+ * labels: the subtitle names its notes.
  */
 @Composable
 private fun ScaleSheetDiagram(
