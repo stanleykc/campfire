@@ -25,8 +25,8 @@
   from the tables only, never a search during composition. A chord opens its sheet over this one without scales; opened
   from a chord sheet, this one has no chord rows, so dialogs never stack deeper than two.
 - The neck gives the dots the room: rows about a fret tall, a narrow open column; inlays stay faint and small.
-- **The neck reaches the 22nd fret** (`ScaleSheetNeck`), every instrument alike, 12 in view at the cells' fret width;
-  the markers repeat 12 frets up. Arrows under it move it 5 frets a press between three stops (0-12, 5-17, 10-22),
+- **The neck reaches the 22nd fret** (`ScaleSheetNeck`), every instrument alike, 12 in view, each as wide as when twelve
+  fill the sheet; the markers repeat 12 frets up. Arrows under it move it 5 frets a press between three stops (0-12, 5-17, 10-22),
   each disabled at its end. **No gesture moves it** (`horizontalScroll(enabled = false)`): a sideways drag inside the
   sheet could not be shown to stay clear of its dismiss drag on a phone, so drags and wheels go on to the sheet. Where
   it is shows by the dimmed arrow, the fading edge with more neck beyond, and the nut leaving view; no fret number is
