@@ -138,14 +138,13 @@ internal class ScaleSheetNeckTest {
 
     /**
      * Checks that the neck rests at [stop], measured as how far its drawing has moved left of the view, as a share of how
-     * far it can: the arrows' row is exactly as wide as the view, so its ends are the view's.
+     * far it can: the drawing's bounds in the root are clipped to the view, so they are the view's edges, while its
+     * position and size are the whole neck's.
      */
     private fun AppTestScope.assertStop(stop: Int) {
-        // Unclipped: the neck's bounds in the root are cut to the view it is scrolled in.
         val neck = onAllNodes(diagram()).fetchSemanticsNodes().single()
-        val viewLeft = onNode(backArrow()).fetchSemanticsNode().boundsInRoot.left
-        val viewRight = onNode(forwardArrow()).fetchSemanticsNode().boundsInRoot.right
-        val moved = (viewLeft - neck.positionInRoot.x) / (neck.size.width - (viewRight - viewLeft))
-        assertEquals(stop / 2f, moved, 0.02f, "The neck is not at stop $stop.")
+        val view = neck.boundsInRoot
+        val moved = (view.left - neck.positionInRoot.x) / (neck.size.width - view.width)
+        assertEquals(stop / 2f, moved, 0.005f, "The neck is not at stop $stop.")
     }
 }
