@@ -144,7 +144,7 @@ const val SCALE_CELL_FRET_COUNT = 12
  * [SCALE_CELL_FRET_COUNT] of them at a time and is scrolled to the rest, so that a position across the twelfth fret can
  * be seen whole.
  */
-const val SCALE_SHEET_FRET_COUNT = 22
+internal const val SCALE_SHEET_FRET_COUNT = 22
 
 private const val KEYBOARD_OCTAVES = 2
 private val GUITAR_MARKERS = listOf(3, 5, 7, 9, 12)
